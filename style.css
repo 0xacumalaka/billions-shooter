@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0d47a1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== GAME AREA ===== */
+#game-area {
+  position: relative;
+  width: 360px;
+  height: 640px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+/* ===== CANVAS ===== */
+canvas {
+  display: block;
+}
+
+/* ===== OVERLAY BASE ===== */
+.screen {
+  position: absolute;
+  inset: 0;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding-bottom: 80px;
+  text-align: center;
+  z-index: 10;
+}
+
+/* ===== START SCREEN ===== */
+.start-screen {
+  background-image:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.35),
+      rgba(0,0,0,0)
+    ),
+    url("./start-bg.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===== GAME OVER SCREEN ===== */
+.gameover-screen {
+  background-image:
+    linear-gradient(
+      rgba(0,0,0,0.45),
+      rgba(0,0,0,0.45)
+    ),
+    url("./gameover-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+}
+
+/* ===== GAME OVER FADE ===== */
+@keyframes fadeInGameOver {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gameover-screen.show {
+  animation: fadeInGameOver 0.6s ease forwards;
+}
+
+/* ===== START IMAGE ===== */
+.start-image {
+  width: 180px;
+  max-width: 70%;
+  margin-bottom: 0px;
+}
+
+/* ===== TITLE ===== */
+.title {
+  margin: 0 0 26px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* ===== FINAL SCORE ===== */
+.final-score {
+  margin-bottom: 28px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ===== BUTTON ===== */
+.start-btn {
+  padding: 14px 36px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== HIDDEN ===== */
+.hidden {
+  display: none;
+}
